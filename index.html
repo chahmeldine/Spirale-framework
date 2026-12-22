@@ -3,122 +3,64 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101e2b">
-  <meta name="description" content="SPIRALE is the evidence-driven EnginOps cycle for turning a trigger into a verified change, then observing and evolving the result.">
-  <title>SPIRALE — The EnginOps Cycle</title>
+  <meta name="theme-color" content="#f2f0e9">
+  <meta name="description" content="Explore the seven stages of SPIRALE through seven interactive, fictional scenarios.">
+  <title>SPIRALE — Explore the cycle</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="SPIRALE, back to top"><span class="brand-mark" aria-hidden="true">◌</span> SPIRALE</a>
-      <nav aria-label="Main navigation">
-        <a href="#cycle">The cycle</a>
-        <a href="#values">Seven values</a>
-        <a href="#example">Example</a>
-        <a class="nav-source" href="https://github.com/chahmeldine/Spirale-framework">GitHub</a>
-      </nav>
-    </div>
+  <a class="skip-link" href="#explorer">Skip to the scenarios</a>
+  <header class="topbar wrap">
+    <a class="wordmark" href="#top">SPIRALE<span class="wordmark-dot">.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#explorer">Explore</a>
+      <a href="#method">The method</a>
+      <a href="https://github.com/chahmeldine/Spirale-framework">Specification ↗</a>
+    </nav>
   </header>
-
-  <main id="main">
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">EnginOps framework · v0.3.0-draft</p>
-          <h1 id="hero-title">From a trigger to a <em>verified change.</em></h1>
-          <p class="hero-subtitle">From observation to the next opportunity. SPIRALE makes the decisions, evidence and feedback in an improvement cycle explicit.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#cycle">Explore the cycle</a>
-            <a class="button button-secondary" href="https://github.com/chahmeldine/Spirale-framework#readme">Read the full specification</a>
+  <main id="top">
+    <section class="intro wrap" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="kicker">The EnginOps cycle <span>v0.3.0-draft</span></p>
+        <h1 id="page-title">A change is only as good as the <i>evidence behind it.</i></h1>
+        <p class="lede">SPIRALE gives a request a starting point, a candidate, a verdict and a way to learn from the result. Take one of seven situations through the cycle.</p>
+        <a class="under-link" href="#explorer">Open the scenarios <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="intro-aside" aria-label="The SPIRALE stages">
+        <p>One trigger. Seven responsibilities.</p>
+        <ol><li><b>S</b> Specification</li><li><b>P</b> Prescription</li><li><b>I</b> Iteration</li><li><b>R</b> Review</li><li><b>A</b> Application</li><li><b>L</b> Lookout</li><li><b>E</b> Evolution</li></ol>
+      </div>
+    </section>
+    <section class="explorer" id="explorer" aria-labelledby="explorer-title">
+      <div class="wrap">
+        <div class="section-top"><div><p class="kicker">The interactive field guide</p><h2 id="explorer-title">Choose a situation.</h2></div><p>Each scenario is fictional. The decisions and numbers illustrate the framework; they are not measured results.</p></div>
+        <div class="workspace">
+          <aside class="scenario-menu" aria-label="Scenarios"><p class="menu-caption">Seven situations</p><div id="scenario-list" role="group" aria-label="Choose a scenario"></div></aside>
+          <div class="walkthrough">
+            <div class="scenario-header"><p id="scenario-category" class="kicker"></p><h3 id="scenario-title"></h3><p id="scenario-trigger" class="scenario-trigger"></p></div>
+            <div class="baseline-strip" aria-label="Prescription overview"><div><small>State A · starting point</small><p id="state-a"></p></div><div><small>State B · desired outcome</small><p id="state-b"></p></div><div><small>Protected invariant</small><p id="invariant"></p></div></div>
+            <div class="stage-area">
+              <p class="menu-caption">Move through the cycle</p>
+              <div id="stage-tabs" class="stage-tabs" role="tablist" aria-label="SPIRALE stages"></div>
+              <div id="stage-panel" class="stage-panel" role="tabpanel" tabindex="0" aria-live="polite">
+                <div class="stage-heading"><span id="stage-number"></span><div><p id="stage-question" class="stage-question"></p><h4 id="stage-title"></h4></div></div>
+                <p id="stage-action" class="stage-action"></p>
+                <div class="stage-detail"><div><small>Record or produce</small><p id="stage-output"></p></div><div><small>Why it matters here</small><p id="stage-value"></p></div></div>
+                <div id="verdict-controls" class="verdict-controls" hidden><p class="menu-caption">Try a Review verdict</p><div class="verdict-buttons" role="group" aria-label="Review verdict"><button type="button" data-verdict="pass">PASS</button><button type="button" data-verdict="fail">FAIL</button><button type="button" data-verdict="inconclusive">INCONCLUSIVE</button></div><p id="verdict-explanation" class="verdict-explanation"></p></div>
+                <div id="application-result" class="application-result" hidden><small>Application decision</small><p id="application-text"></p></div>
+                <div id="evolution-result" class="evolution-result" hidden><small>Observed signal</small><p id="evolution-text"></p></div>
+              </div>
+              <div class="stage-actions"><button id="previous-stage" class="quiet-button" type="button">Previous stage</button><span id="stage-progress" aria-live="polite"></span><button id="next-stage" class="dark-button" type="button">Next stage</button></div>
+            </div>
           </div>
-          <p class="hero-note">A proposed, domain-agnostic framework. No mandatory toolchain or blanket automation.</p>
-        </div>
-        <div class="hero-visual" aria-label="The seven SPIRALE stages: Specification, Prescription, Iteration, Review, Application, Lookout and Evolution">
-          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-          <div class="orbit-core"><span>Trigger</span><strong>SPIRALE</strong><small>observe · adapt · repeat</small></div>
-          <span class="orbit-label label-s">S <small>Specify</small></span>
-          <span class="orbit-label label-p">P <small>Prescribe</small></span>
-          <span class="orbit-label label-i">I <small>Iterate</small></span>
-          <span class="orbit-label label-r">R <small>Review</small></span>
-          <span class="orbit-label label-a">A <small>Apply</small></span>
-          <span class="orbit-label label-l">L <small>Look out</small></span>
-          <span class="orbit-label label-e">E <small>Evolve</small></span>
         </div>
       </div>
     </section>
-
-    <section class="intro section" id="cycle" aria-labelledby="cycle-title">
-      <div class="container">
-        <div class="section-heading">
-          <p class="eyebrow">The operating model</p>
-          <h2 id="cycle-title">A cycle with two ways back.</h2>
-          <p>Human requests and authorized system signals start at Trigger. A candidate advances only when its evidence supports the prescribed outcome.</p>
-        </div>
-        <ol class="cycle-track" aria-label="SPIRALE lifecycle">
-          <li><span class="track-letter">S</span><strong>Specification</strong><small>Understand the need</small></li>
-          <li><span class="track-letter">P</span><strong>Prescription</strong><small>Define success</small></li>
-          <li><span class="track-letter">I</span><strong>Iteration</strong><small>Build a candidate</small></li>
-          <li><span class="track-letter">R</span><strong>Review</strong><small>Evaluate evidence</small></li>
-          <li><span class="track-letter">A</span><strong>Application</strong><small>Act on the verdict</small></li>
-          <li><span class="track-letter">L</span><strong>Lookout</strong><small>Observe the result</small></li>
-          <li><span class="track-letter">E</span><strong>Evolution</strong><small>Qualify the signal</small></li>
-        </ol>
-        <div class="loop-grid">
-          <article class="loop-card"><span class="loop-icon" aria-hidden="true">↶</span><h3>Conformity loop</h3><p>Iteration → Review → Application → Iteration. A failed criterion returns for correction; missing evidence returns for investigation. Neither verdict releases a candidate.</p></article>
-          <article class="loop-card"><span class="loop-icon" aria-hidden="true">↻</span><h3>Evolution loop</h3><p>Application → Lookout → Evolution → Trigger → Specification. Real outcomes become signals, and qualified signals can begin the next cycle.</p></article>
-        </div>
-        <p class="section-footnote">These are logical responsibilities, not a required schedule. Lookout can monitor one release while another candidate is in development.</p>
-      </div>
-    </section>
-
-    <section class="values-section section" id="values" aria-labelledby="values-title">
-      <div class="container">
-        <div class="section-heading"><p class="eyebrow">The seven values</p><h2 id="values-title">Each stage has a distinct decision to make.</h2><p>The same structure can guide software, campaigns, services and professional processes.</p></div>
-        <div class="values-grid">
-          <article class="value-card"><span class="value-letter">S</span><div><h3>Specification</h3><p class="principle">Understand the need before choosing a solution.</p><p>Capture the Trigger, context, stakeholders, known facts and assumptions.</p><small>Output · Contextualized specification</small></div></article>
-          <article class="value-card"><span class="value-letter">P</span><div><h3>Prescription</h3><p class="principle">Define the starting point and acceptable outcome.</p><p>Record State A, State B, the Delta, rules, invariants, evidence methods and approval authority.</p><small>Output · Versioned prescription</small></div></article>
-          <article class="value-card"><span class="value-letter">I</span><div><h3>Iteration</h3><p class="principle">Make production repeatable and correctable.</p><p>Build traceable candidates in a suitable draft, branch, pilot or experiment.</p><small>Output · Candidate and review evidence</small></div></article>
-          <article class="value-card"><span class="value-letter">R</span><div><h3>Review</h3><p class="principle">Guard the Prescription.</p><p>Compare the candidate with mandatory criteria and protected State A invariants.</p><small>Output · Evidence-linked verdict</small></div></article>
-          <article class="value-card"><span class="value-letter">A</span><div><h3>Application</h3><p class="principle">Let evaluation lead to the right action.</p><p>Correct failures, seek missing evidence, or apply and verify the exact approved candidate.</p><small>Output · Recorded decision or effective result</small></div></article>
-          <article class="value-card"><span class="value-letter">L</span><div><h3>Lookout</h3><p class="principle">Observe what actually happens.</p><p>Use purposeful signals, baselines, observation windows and alerts to detect change.</p><small>Output · Observations and signals</small></div></article>
-          <article class="value-card"><span class="value-letter">E</span><div><h3>Evolution</h3><p class="principle">Adapt with evidence and preparedness.</p><p>Qualify signals, assess impact and uncertainty, then recover, defer or start a new cycle.</p><small>Output · Adaptation decision or new Trigger</small></div></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="decision-section section" aria-labelledby="decision-title">
-      <div class="container decision-grid">
-        <div><p class="eyebrow">The release gate</p><h2 id="decision-title">A verdict changes what happens next.</h2><p>Review evaluates a candidate. Application routes that verdict and verifies the effective change. A successful review alone is not a deployment.</p></div>
-        <div class="verdict-list">
-          <div class="verdict pass"><strong>PASS</strong><p>All mandatory criteria and invariants have sufficient passing evidence. Apply the exact approved candidate with authorization, then verify it.</p></div>
-          <div class="verdict fail"><strong>FAIL</strong><p>At least one mandatory criterion or invariant is not satisfied. Prevent release and send actionable findings to Iteration.</p></div>
-          <div class="verdict inconclusive"><strong>INCONCLUSIVE</strong><p>Evidence is missing, insufficient or ambiguous without an established mandatory failure. Prevent release and obtain evidence.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="example-section section" id="example" aria-labelledby="example-title">
-      <div class="container">
-        <div class="section-heading"><p class="eyebrow">Worked example · Email marketing</p><h2 id="example-title">What the cycle looks like in practice.</h2><p>This is an illustration. The numbers are hypothetical, not results from a completed campaign.</p></div>
-        <div class="example-layout">
-          <div class="metric-panel"><span>State A</span><strong>2%</strong><small>registration conversion</small><div class="metric-divider"></div><span>State B</span><strong>≥3.5%</strong><small>target conversion, subject to agreed evidence</small></div>
-          <ol class="example-steps">
-            <li><strong>Specify</strong><span>A training team wants more qualified registrations from its existing email campaign.</span></li>
-            <li><strong>Prescribe</strong><span>Define attribution, comparison groups, sample size and a seven-day window. Protect consent, opt-out, brand rules and budget.</span></li>
-            <li><strong>Iterate & review</strong><span>Prepare a controlled candidate. Verify links, UTM parameters, conversion event and consent rules; evaluate the agreed trial.</span></li>
-            <li><strong>Apply & observe</strong><span>Roll out only after mandatory criteria pass. Verify the configuration, then monitor registrations, complaints, delivery and costs.</span></li>
-            <li><strong>Evolve</strong><span>If conversion falls to 2.6%, qualify the signal and use that observation as the new baseline for a new cycle.</span></li>
-          </ol>
-        </div>
-        <p class="example-caution">UTM parameters support attribution checks; by themselves, they do not prove that the campaign caused an improvement.</p>
-      </div>
-    </section>
-
-    <section class="closing-section section" aria-labelledby="closing-title"><div class="container closing-grid"><div><p class="eyebrow">A framework to test</p><h2 id="closing-title">Document the evidence, including what did not work.</h2></div><div><p>SPIRALE is proposed, not empirically validated. Real case studies should record baselines, attempts, verdicts, measured outcomes, time, cost and limitations. Negative and inconclusive results belong in the record too.</p><a class="text-link" href="https://github.com/chahmeldine/Spirale-framework#readme">Explore the full draft specification</a></div></div></section>
+    <section class="method wrap" id="method" aria-labelledby="method-title"><div class="method-title"><p class="kicker">What the cycle makes explicit</p><h2 id="method-title">Three moments that change the work.</h2></div><div class="method-items"><article><span>01</span><h3>Before an attempt</h3><p>State A, State B and protected behavior are written down. Missing baselines remain visibly unknown.</p></article><article><span>02</span><h3>Before application</h3><p>Review records evidence and a verdict. FAIL and INCONCLUSIVE block release and lead to different next actions.</p></article><article><span>03</span><h3>After application</h3><p>Lookout observes the effective result. Evolution qualifies a signal before a new trigger changes the plan.</p></article></div></section>
+    <section class="closing"><div class="wrap closing-inner"><p class="kicker">A proposed framework, not a proven performance claim</p><h2>Try it on real work. Keep the failures and the time it took.</h2><p>Case studies should compare the cycle with the prior workflow, including effort, cost, uncertainty and unwanted effects. The complete draft explains each responsibility and its evidence.</p><a class="under-link" href="https://github.com/chahmeldine/Spirale-framework#readme">Read the full specification ↗</a></div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><div><strong>SPIRALE</strong><p>Specify the need. Prescribe the outcome. Iterate the candidate. Review the evidence. Apply the decision. Observe the result. Evolve the system.</p></div><div><span>Part of the EnginOps ecosystem</span><a href="https://github.com/chahmeldine/Spirale-framework">Source on GitHub</a></div></div></footer>
+  <footer class="footer wrap"><span>SPIRALE / EnginOps</span><span>Specify · Prescribe · Iterate · Review · Apply · Observe · Evolve</span><a href="https://github.com/chahmeldine/Spirale-framework">GitHub ↗</a></footer>
 </body>
 </html>
 
