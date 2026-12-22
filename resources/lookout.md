@@ -17,3 +17,7 @@ Owner and start date:
 
 Record technical telemetry, analytics, support or qualitative feedback only where it serves a defined operational question. Observation alone does not authorize a durable change.
 
+## Example tools from the framework
+
+Grafana, Prometheus, Sentry, Matomo, GA4, YouTube Studio, customer feedback forms. These are optional examples, not required integrations.
+
