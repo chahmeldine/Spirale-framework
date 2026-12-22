@@ -190,14 +190,28 @@ For each real case study, document:
 
 Evaluate SPIRALE itself against the prior workflow, where possible. Automation should deliver a justified benefit without concealing risk, added maintenance or worse outcomes. Publish negative and inconclusive results as well as successes.
 
-A private interactive SPIRALE Playground prototype demonstrates the cycle at the time of this draft. It illustrates the decision model using fictional data; it is not publicly available or empirical validation.
+The [interactive SPIRALE field guide](https://chahmeldine.github.io/Spirale-framework/) demonstrates the cycle with seven fictional scenarios. It illustrates decisions and feedback routes; it is not empirical validation.
 
 ## 7. Ecosystem
 
 - **EnginOps:** the philosophy and manifesto, maintained separately.
-- **SPIRALE:** this framework, with future stage guides, domain tool catalogues, templates and documented experiments.
+- **SPIRALE:** this framework, with stage resources, future domain tool catalogues and documented experiments.
 
 No particular product, vendor or agent architecture is required.
+
+## 8. Stage resources
+
+Each stage has a reusable template. The interactive field guide also shows a checklist and possible tools for the selected stage.
+
+| Stage | Resource |
+| --- | --- |
+| Specification | [Trigger brief](resources/specification.md) |
+| Prescription | [Acceptance contract](resources/prescription.md) |
+| Iteration | [Candidate log](resources/iteration.md) |
+| Review | [Evidence and verdict](resources/review.md) |
+| Application | [Decision and effective result](resources/application.md) |
+| Lookout | [Observation plan and log](resources/lookout.md) |
+| Evolution | [Signal qualification and adaptation](resources/evolution.md) |
 
 **Specify the need. Prescribe the outcome. Iterate the candidate. Review the evidence. Apply the decision. Observe the result. Evolve the system.**
 
