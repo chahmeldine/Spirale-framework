@@ -38,3 +38,7 @@ An absent capability may be the explicit baseline for a new product. Do not clai
 - What requires a new Prescription version:
 - Approval record:
 
+## Example tools from the framework
+
+JSON Schema, OpenAPI, business rule registers, ADRs, Figma guidelines, UTM conventions, KPI baselines. These are optional examples, not required integrations.
+
