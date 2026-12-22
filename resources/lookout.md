@@ -19,5 +19,5 @@ Record technical telemetry, analytics, support or qualitative feedback only wher
 
 ## Example tools from the framework
 
-Grafana, Prometheus, Sentry, Matomo, GA4, YouTube Studio, customer feedback forms. These are optional examples, not required integrations.
+Grafana, Prometheus, Sentry, Matomo, GA4, YouTube Studio, customer feedback forms. These are optional examples, not required integrations. See the [expanded catalogue](../TOOL_CATALOGUE.md#l--lookout) for capabilities and concrete roles.
 
