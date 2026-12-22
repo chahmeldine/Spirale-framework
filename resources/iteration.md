@@ -27,3 +27,7 @@ Candidate identifier and owner:
 
 Record a proposed Prescription change explicitly. Do not alter acceptance rules simply to make this candidate pass.
 
+## Example tools from the framework
+
+Git, CI pipelines, WordPress staging, Figma, n8n, ComfyUI, FFmpeg. These are optional examples, not required integrations.
+
