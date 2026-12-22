@@ -27,5 +27,5 @@ Review evaluates the candidate. It does not release it. Keep failed and inconclu
 
 ## Example tools from the framework
 
-Vitest, Playwright, k6, Lighthouse, SurveyMonkey, rubric-based evaluation, GA4 DebugView. These are optional examples, not required integrations.
+Vitest, Playwright, k6, Lighthouse, SurveyMonkey, rubric-based evaluation, GA4 DebugView. These are optional examples, not required integrations. See the [expanded catalogue](../TOOL_CATALOGUE.md#r--review) for capabilities and concrete roles.
 
