@@ -9,13 +9,13 @@ const stages = [
 ];
 
 const resources = [
-  { slug: "specification", checks: ["Name the trigger and the people affected.", "Separate observations from assumptions.", "Write the need without choosing the solution."], tools: "Interviews, support tickets, GitHub Issues, Notion or Jira." },
-  { slug: "prescription", checks: ["Record State A, including unknown measurements.", "Define State B, the Delta and protected invariants.", "Agree on evidence, thresholds and approval authority."], tools: "Measurement plan, business rule register, JSON Schema, OpenAPI or ADRs." },
-  { slug: "iteration", checks: ["Identify the exact candidate and its inputs.", "Use a controlled draft, branch, pilot or test environment.", "Record changes and a safe correction or recovery path."], tools: "Git branches, staging, Figma drafts, pilot groups or production logs." },
-  { slug: "review", checks: ["Compare the candidate with every mandatory criterion.", "Link expected and observed results to evidence.", "Record PASS, FAIL or INCONCLUSIVE with an evaluator."], tools: "Test reports, checklists, audience research, Vitest, Playwright or Lighthouse." },
-  { slug: "application", checks: ["Route the verdict before any release.", "Apply only the exact approved candidate with authorization.", "Verify the effective result and record recovery if needed."], tools: "Deployment checklist, GitHub Actions, publishing workflow or release log." },
-  { slug: "lookout", checks: ["Choose signals tied to the intended outcome and risks.", "Set baseline, observation window and alert thresholds.", "Record deviations and feedback with their sources."], tools: "Sentry, Grafana, analytics, surveys or support tickets." },
-  { slug: "evolution", checks: ["Qualify the signal, impact and uncertainty.", "Decide to act, investigate, defer or keep watching.", "Use the observed state as the next baseline when justified."], tools: "Incident runbook, decision log, experiment backlog or GitHub Issues." }
+  { slug: "specification", checks: ["Name the trigger and the people affected.", "Separate observations from assumptions.", "Write the need without choosing the solution."], tools: ["GitHub Issues", "Notion", "Jira", "Typeform", "structured interviews"] },
+  { slug: "prescription", checks: ["Record State A, including unknown measurements.", "Define State B, the Delta and protected invariants.", "Agree on evidence, thresholds and approval authority."], tools: ["JSON Schema", "OpenAPI", "business rule registers", "ADRs", "Figma guidelines", "UTM conventions", "KPI baselines"] },
+  { slug: "iteration", checks: ["Identify the exact candidate and its inputs.", "Use a controlled draft, branch, pilot or test environment.", "Record changes and a safe correction or recovery path."], tools: ["Git", "CI pipelines", "WordPress staging", "Figma", "n8n", "ComfyUI", "FFmpeg"] },
+  { slug: "review", checks: ["Compare the candidate with every mandatory criterion.", "Link expected and observed results to evidence.", "Record PASS, FAIL or INCONCLUSIVE with an evaluator."], tools: ["Vitest", "Playwright", "k6", "Lighthouse", "SurveyMonkey", "rubric-based evaluation", "GA4 DebugView"] },
+  { slug: "application", checks: ["Route the verdict before any release.", "Apply only the exact approved candidate with authorization.", "Verify the effective result and record recovery if needed."], tools: ["GitLab CI/CD", "GitHub Actions", "n8n", "deployment checklists", "Brevo", "WordPress publishing workflows"] },
+  { slug: "lookout", checks: ["Choose signals tied to the intended outcome and risks.", "Set baseline, observation window and alert thresholds.", "Record deviations and feedback with their sources."], tools: ["Grafana", "Prometheus", "Sentry", "Matomo", "GA4", "YouTube Studio", "customer feedback forms"] },
+  { slug: "evolution", checks: ["Qualify the signal, impact and uncertainty.", "Decide to act, investigate, defer or keep watching.", "Use the observed state as the next baseline when justified."], tools: ["Incident runbooks", "GitHub Issues", "Grafana Alerting", "n8n", "experiment backlogs"] }
 ];
 
 // Every example below is fictional. Each step: action, record/output, practical value.
@@ -230,7 +230,7 @@ function renderStage() {
     item.textContent = check;
     checklist.append(item);
   });
-  set("resource-tools", resource.tools);
+  set("resource-tools", resource.tools.join(" · "));
   const template = $("resource-template");
   template.href = `https://github.com/chahmeldine/Spirale-framework/blob/main/resources/${resource.slug}.md`;
   template.setAttribute("aria-label", `Open the ${stage.name} template on GitHub`);
