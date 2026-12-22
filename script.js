@@ -18,6 +18,26 @@ const resources = [
   { slug: "evolution", checks: ["Qualify the signal, impact and uncertainty.", "Decide to act, investigate, defer or keep watching.", "Use the observed state as the next baseline when justified."], tools: ["Incident runbooks", "GitHub Issues", "Grafana Alerting", "n8n", "experiment backlogs"] }
 ];
 
+const scenarioToolchains = [
+  ["GitHub Issues", "OpenAPI · JSON Schema", "Git · Docker Compose · GitLab CI/CD or GitHub Actions", "Vitest · Bruno · Playwright · k6 · Checkmarx", "GitLab CI/CD or GitHub Actions", "Datadog or Grafana · Sentry", "Incident runbook · GitHub Issues"],
+  ["Google Search Console", "Backup policy · performance baseline", "WP-CLI · staging", "Lighthouse · Playwright", "WP-CLI", "Uptime Kuma · Matomo · Clarity", "Maintenance backlog"],
+  ["Pollfish", "Figma brand guidelines", "Figma · ComfyUI", "MiroFish (exploration) · Pollfish · PickFu · Lyssna · SurveyMonkey", "Approval checklist", "Pollfish follow-up", "Brand experiment backlog"],
+  ["Typeform", "UTM convention · KPI baseline", "MJML · n8n · Brevo", "Mailpit · Email on Acid / Mailgun Inspect · Tag Assistant · controlled trial", "Brevo", "GA4 · Looker Studio · Clarity", "Split tests · Notion"],
+  ["Audience interviews", "Style and rights register", "ComfyUI · FFmpeg", "FFprobe · Whisper · human rubric", "Buffer", "TikTok Analytics · YouTube Studio", "Editorial experiment backlog"],
+  ["Customer feedback forms", "State and invariant register", "Controlled service pilot · UiPath for eligible repetitive digital tasks", "Time study · regression checklist", "Rollout checklist", "Queue metrics · Looker Studio", "Capacity plan · response runbook"],
+  ["Research question · Notion", "Source and provenance policy", "Zotero", "Fact Check Explorer · independent corroboration", "Ghost · editorial approval", "Feedly · public updates", "Corrective-action record"]
+];
+
+const processMaps = [
+  ["Human or system Trigger", "Observation · context · stakeholders · need", "Contextualized Specification"],
+  ["Specification", "State A + State B · Delta · rules · invariants · criteria", "Versioned Prescription"],
+  ["Prescription or correction request", "Controlled attempt · produce or revise", "Versioned candidate + evidence → Review"],
+  ["Candidate + Prescription + evidence", "Evaluate every mandatory criterion", "PASS / FAIL / INCONCLUSIVE → Application"],
+  ["Review verdict", "Route correction, request evidence or authorize PASS", "Apply exact candidate · verify → Lookout or recover"],
+  ["Effective state + environment + monitoring policy", "Telemetry · outcomes · experience · feedback", "Significant signal → Evolution; otherwise monitor"],
+  ["Lookout signal", "Qualify evidence, impact and uncertainty", "Monitor · defer · recover or create new Trigger"]
+];
+
 // Every example below is fictional. Each step: action, record/output, practical value.
 const scenarios = [
   {
@@ -222,6 +242,13 @@ function renderStage() {
   set("stage-action", stageIndex === 4 ? applicationAction : action);
   set("stage-output", stageIndex === 4 ? applicationOutput : output);
   set("stage-value", stageIndex === 4 ? applicationValue : value);
+  const process = $("process-steps");
+  process.replaceChildren();
+  processMaps[stageIndex].forEach(step => {
+    const item = document.createElement("li");
+    item.textContent = step;
+    process.append(item);
+  });
   const resource = resources[stageIndex];
   const checklist = $("resource-checklist");
   checklist.replaceChildren();
@@ -231,9 +258,12 @@ function renderStage() {
     checklist.append(item);
   });
   set("resource-tools", resource.tools.join(" · "));
+  set("scenario-tools", scenarioToolchains[scenarioIndex][stageIndex]);
   const template = $("resource-template");
   template.href = `https://github.com/chahmeldine/Spirale-framework/blob/main/resources/${resource.slug}.md`;
   template.setAttribute("aria-label", `Open the ${stage.name} template on GitHub`);
+  $("resource-catalogue").href = `catalogue.html#${resource.slug}`;
+  $("resource-diagram").href = `https://github.com/chahmeldine/Spirale-framework#${stage.letter.toLowerCase()}--${resource.slug}`;
   const showVerdict = stageIndex === 3 || stageIndex === 4;
   $("verdict-controls").hidden = !showVerdict;
   document.querySelectorAll("[data-verdict]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.verdict === verdict)));
