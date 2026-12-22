@@ -2,8 +2,18 @@
 
 **From a Trigger to a verified change, and from observation to the next opportunity.**
 
-**Status:** Proposed framework · v0.3.0-draft  
+**Status:** Proposed framework · v0.3.0-draft (expanded tool and diagram edition)  
 **The seven values:** Specification · Prescription · Iteration · Review · Application · Lookout · Evolution
+
+## Contents
+
+- [Lifecycle](#2-lifecycle)
+- [The seven values](#3-the-seven-values): [S](#s--specification) · [P](#p--prescription) · [I](#i--iteration) · [R](#r--review) · [A](#a--application) · [L](#l--lookout) · [E](#e--evolution)
+- [Feedback loops](#4-the-two-feedback-loops)
+- [Example toolchains by domain](#5-example-toolchains-by-domain)
+- [Worked example](#6-worked-example--email-marketing)
+- [Applicability and experimentation](#7-applicability-and-experimentation)
+- [Stage resources](#9-stage-resources)
 
 ## 1. Purpose
 
@@ -32,6 +42,21 @@ flowchart TD
 
 This diagram represents logical responsibilities, not necessarily sequential scheduling. Lookout can continue monitoring an existing release while another candidate is under development.
 
+### Information flow
+
+```mermaid
+flowchart TD
+    T["Trigger"] --> S["S: Specification"]
+    S --> P["P: Prescription"]
+    P --> I["I: Candidate"]
+    I --> R["R: Evidence and verdict"]
+    R --> A["A: Application decision"]
+    P -.->|Acceptance contract| R
+    A -->|Verified effective state| L["L: Observations"]
+    L --> E["E: Adaptation decision"]
+    E -->|Qualified Trigger| T
+```
+
 ### Trigger
 
 A Trigger is the initiating event, request or observation that motivates a new cycle. There are two origins:
@@ -43,7 +68,24 @@ A Trigger can represent an incident, request, opportunity, ambition, optimizatio
 
 ## 3. The seven values
 
+Each stage has a distinct responsibility, a process diagram, an expected output and a [catalogue of candidate tools and solutions](TOOL_CATALOGUE.md).
+
+Choose tools by the capability required, not by brand. A spreadsheet, checklist or trained reviewer may be sufficient for lightweight work; an automated pipeline may be justified when repetition, scale or risk increases. Tools can serve multiple stages with different roles. The examples are not mandatory, tested integrations or claims about current pricing, compatibility or availability. ACROM is a candidate reference implementation, not a dependency.
+
 ### S — Specification
+
+```mermaid
+flowchart TD
+    T["Human or System Trigger"] --> S["Identify and contextualize"]
+    S --> O["Observation"]
+    S --> C["Context"]
+    S --> U["Stakeholders"]
+    S --> N["Need or question"]
+    O --> SPEC["Specification"]
+    C --> SPEC
+    U --> SPEC
+    N --> SPEC
+```
 
 **Philosophy:** A need must be understood before a solution is chosen.
 
@@ -56,6 +98,21 @@ Identify the observation, context, stakeholders and desired change or question. 
 *Example tools:* GitHub Issues, Notion, Jira, Typeform, structured interviews.
 
 ### P — Prescription
+
+```mermaid
+flowchart TD
+    SPEC["Specification"] --> A["State A: known baseline"]
+    SPEC --> B["State B: desired outcome"]
+    A --> D["Expected Delta"]
+    B --> D
+    A --> INV["Protected invariants"]
+    RULES["Domain rules, ontology, constraints"] --> INV
+    B --> AC["Acceptance criteria and evidence methods"]
+    D --> P["Versioned Prescription"]
+    INV --> P
+    AC --> P
+    RULES --> P
+```
 
 **Philosophy:** Improvement requires a known starting point, an explicit desired outcome and protection against unintended regression.
 
@@ -77,6 +134,17 @@ A missing baseline must be recorded as unknown or measured before any claim of i
 
 ### I — Iteration
 
+```mermaid
+flowchart TD
+    P["Prescription"] --> W["Prepare controlled attempt"]
+    F["Correction or evidence request"] --> W
+    W --> X["Produce or revise"]
+    X --> V["Version candidate and record evidence"]
+    V --> R["Submit candidate to Review"]
+    X -.-> B["Retry or restore if needed"]
+    B -.-> W
+```
+
 **Philosophy:** Production should be repeatable, controllable and correctable.
 
 **Responsibility:** Implement the prescribed Delta through identifiable candidate attempts. Preserve the ability to retry, correct or return to an earlier safe state when feasible.
@@ -87,7 +155,24 @@ Use a suitable test environment, pilot, draft, branch, version or experiment. Re
 
 *Example tools:* Git, CI pipelines, WordPress staging, Figma, n8n, ComfyUI, FFmpeg.
 
+**Cross-stage orchestration:** GitLab CI/CD and GitHub Actions can span multiple stages: build and package during Iteration, invoke tests and collect evidence during Review, then route the verdict and deploy during Application. The workflow runner does not itself constitute evidence of business success. UiPath can similarly automate bounded business operations in Iteration; actions that have real-world side effects require the appropriate authorization.
+
 ### R — Review
+
+```mermaid
+flowchart TD
+    C["Versioned candidate"] --> V["Evaluate mandatory criteria"]
+    P["Prescription: target and invariants"] --> V
+    E["Evidence: tests, measurements, human review, simulation"] --> V
+    V --> F{"Any mandatory failure?"}
+    F -->|Yes| FAIL["FAIL + linked findings"]
+    F -->|No| Q{"Sufficient evidence for all criteria?"}
+    Q -->|Yes| PASS["PASS + evidence"]
+    Q -->|No| INC["INCONCLUSIVE + evidence gaps"]
+    FAIL --> A["Application"]
+    PASS --> A
+    INC --> A
+```
 
 **Philosophy:** Review is the guardian of Prescription.
 
@@ -107,7 +192,42 @@ Review evaluates; it does not make an unapproved candidate effective.
 
 *Example tools:* Vitest, Playwright, k6, Lighthouse, SurveyMonkey, rubric-based evaluation, GA4 DebugView.
 
+**Select the evaluation method from the prescription:**
+
+| Evidence type | Question | Example |
+| --- | --- | --- |
+| Deterministic | Does the candidate satisfy an explicit rule or expected behavior? | Playwright: the reservation confirmation flow succeeds. |
+| Quantitative | Does a measured indicator meet the threshold? | k6: prescribed latency under a controlled load. |
+| Perceptual (human panel) | Do target users prefer or understand the candidate? | Pollfish or PickFu: compare two logo variants among a defined target audience. |
+| Usability (observed task) | Can intended users complete a specified task effectively? | Maze or UserTesting: measure reservation task completion and investigate friction. |
+| Controlled outcome experiment | Does the proposed change improve the outcome relative to a control? | GrowthBook, VWO or a native split test: compare registration conversion and protected guardrails. |
+| Factual and provenance | Are claims adequately corroborated? | Fact Check Explorer, primary sources and independent verification. |
+| Agent-based simulation | How could agents interact or respond under explicitly modeled conditions? | MiroFish or OASIS: explore simulated audience reactions; Mesa: model service-flow behaviors. |
+| AI-assisted | Does an evaluator provide useful evidence against a calibrated rubric? | promptfoo, LangSmith or DeepEval: score candidate outputs and review uncertain cases. |
+
+For a logo preference study, establish the target audience, sample size, comparison method, minimum acceptable preference and protected brand properties during Prescription. Collect responses in Review with an appropriate panel tool; do not treat audience preference as proof of future sales. For live experiments, preauthorize the bounded pilot separately, then evaluate its evidence before broader Application.
+
+**Agent-based simulation:** MiroFish can use configured AI personas and a simulated social environment to explore possible outcomes. Its [maintainer FAQ](https://github.com/666ghj/MiroFish/issues/726) identifies [OASIS](https://github.com/camel-ai/oasis) as the multi-agent environment; Mesa is a more general agent-based modeling library for representing explicit rules and interactions. In Review, simulation can help screen variants, explore scenarios and identify possible risks before a real-world pilot. For example, model potential reactions to two new brand identities with MiroFish, compare the simulated themes against the prescribed design rubric, and then validate the selected candidate using a real audience study when required. For retail, simulate the queue and service rules using Mesa, then verify the result through measured operational trials.
+
+Document simulation assumptions, persona sampling, model and prompt versions, scenario conditions, evaluation method, repeated runs and known biases. Synthetic agents are not independent human respondents: simulation results are conditional on the model, not verified market responses or proof of future behavior. A simulation may satisfy an explicitly prescribed model-based criterion; it cannot substitute for required real-world evidence. A test tool produces evidence; the Review gate interprets that evidence against the prescription. Unknown or conflicting evidence must not be silently promoted to PASS.
+
 ### A — Application
+
+```mermaid
+flowchart TD
+    R["Review verdict + evidence"] --> A{"Route decision"}
+    A -->|FAIL| F["Send corrective findings"]
+    F --> I["Iteration"]
+    A -->|INCONCLUSIVE| Q["Request missing evidence"]
+    Q --> RV["Re-evaluate in Review"]
+    Q -->|Candidate changes| I
+    A -->|PASS| U["Check authorization"]
+    U -->|Authorized| D["Apply approved candidate"]
+    U -->|Not authorized| H["Hold"]
+    D --> V{"Effective state verified?"}
+    V -->|Yes| L["Lookout"]
+    V -->|No| B["Execute authorized recovery or escalate"]
+```
 
 **Philosophy:** Evaluation must lead to the appropriate action.
 
@@ -125,6 +245,23 @@ A failed deployment is not a successful application. Use authorized recovery whe
 
 ### L — Lookout
 
+```mermaid
+flowchart TD
+    A["Effective product or service"] --> T["Technical telemetry"]
+    A --> B["Business outcomes and analytics"]
+    A --> UX["User behavior and experience"]
+    A --> U["User feedback"]
+    X["External environment"] --> W["Watch and research"]
+    T --> L["Collect and interpret observations"]
+    B --> L
+    UX --> L
+    U --> L
+    W --> L
+    P["Monitoring policy and thresholds"] --> L
+    L -->|Significant signal| E["Evolution"]
+    L -->|Routine observation| M["Continue monitoring"]
+```
+
 **Philosophy:** A system cannot adapt effectively to what it cannot observe.
 
 **Responsibility:** Observe the effective product, service, process, outcomes and relevant environment. Detect deviations, failures, opportunities and emerging user needs through technical telemetry, analytics, surveys, support tickets or external intelligence.
@@ -135,7 +272,25 @@ Define useful signals, baselines, observation windows and alert thresholds rathe
 
 *Example tools:* Grafana, Prometheus, Sentry, Matomo, GA4, YouTube Studio, customer feedback forms.
 
+**Complementary sources of evidence:** Technical observability (for example Datadog, Grafana or Sentry) asks whether the service is healthy and responsive. Web and product analytics (for example GA4, Matomo, Plausible, Mixpanel or PostHog) observe intended outcomes and funnels. Behavior and experience analytics (for example Clarity, Hotjar / Contentsquare or Mouseflow) suggest where users hesitate. Direct feedback and external monitoring capture reports and emerging needs. Correlate signals before qualifying a new Trigger; none alone proves causation.
+
+Use session recordings and analytics only with appropriate privacy controls, sensitive-field masking, data minimization, access controls and consent where required. Do not retain unnecessary sensitive information.
+
 ### E — Evolution
+
+```mermaid
+flowchart TD
+    L["Lookout signal"] --> E["Qualify: relevance, evidence, impact"]
+    E --> D{"Disposition"}
+    D -->|Insufficient evidence| W["Investigate or monitor"]
+    D -->|No change justified| HOLD["Record and defer"]
+    D -->|Prepared response authorized| REC["Recover or adapt within policy"]
+    D -->|Durable change justified| T["New System Trigger"]
+    T --> S["Specification: next cycle"]
+    REC --> W
+    HOLD --> W
+    W --> L
+```
 
 **Philosophy:** Adaptation depends on timely information and preparedness.
 
@@ -156,7 +311,22 @@ Where a new measurement is available, the observed state becomes the next baseli
 
 The first prevents unauthorized or unsupported changes from being accepted. The second keeps the effective system responsive to real outcomes and changing conditions.
 
-## 5. Worked example — Email marketing
+## 5. Example toolchains by domain
+
+These are illustrative combinations. They show how the same responsibilities can be fulfilled with different capabilities; they are not integration recipes. See the [tool catalogue](TOOL_CATALOGUE.md) for the concrete role of each candidate.
+
+| Domain | Specification | Prescription | Iteration | Review | Application | Lookout | Evolution |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Software engineering | GitHub Issues | OpenAPI, JSON Schema | Git, Docker Compose, GitLab CI/CD or GitHub Actions | Vitest, Bruno, Playwright, k6, Checkmarx | GitLab CI/CD or GitHub Actions | Datadog or Grafana, Sentry | Incident runbook, GitHub Issues |
+| WordPress | Search Console | Backup policy, performance baseline | WP-CLI, staging | Lighthouse, Playwright | WP-CLI | Uptime Kuma, Matomo, Clarity | Maintenance backlog |
+| Branding | Pollfish | Figma brand guidelines | Figma, ComfyUI | MiroFish (exploration), Pollfish, PickFu, Lyssna, SurveyMonkey | Approval checklist | Pollfish follow-up | Brand experiment backlog |
+| Email marketing | Typeform | UTM convention, KPI baseline | MJML, n8n, Brevo | Mailpit, Email on Acid / Mailgun Inspect, Tag Assistant, controlled trial | Brevo | GA4, Looker Studio, Clarity | Split tests, Notion |
+| AI video | Audience interviews | Style and rights register | ComfyUI, FFmpeg | FFprobe, Whisper, human rubric | Buffer | TikTok Analytics, YouTube Studio | Editorial experiment backlog |
+| Traffic management | Search Console | UTM policy, budget and KPI limits | Figma, campaign drafts | Tag Assistant, VWO or controlled conversion tests | Ads Manager | GA4, Google Ads reporting, Hotjar / Contentsquare | GrowthBook or platform split tests |
+| Retail | Customer feedback forms | State and invariant register | Controlled service pilot, UiPath for eligible repetitive digital tasks | Time study, regression checklist | Rollout checklist | Queue metrics, Looker Studio | Capacity plan, response runbook |
+| Research / OSINT | Research question, Notion | Source and provenance policy | Zotero | Fact Check Explorer, independent corroboration | Ghost, editorial approval | Feedly, public updates | Corrective-action record |
+
+## 6. Worked example — Email marketing
 
 The following example is illustrative. All numbers are hypothetical; they are not results of a completed campaign.
 
@@ -174,7 +344,7 @@ The following example is illustrative. All numbers are hypothetical; they are no
 
 *Possible tools:* Brevo, Mailpit, n8n, Matomo, GA4 and Looker Studio. These are illustrative candidates, not required dependencies or integrations.
 
-## 6. Applicability and experimentation
+## 7. Applicability and experimentation
 
 SPIRALE can be explored in software, webmastering, branding, email marketing, AI video production, traffic management, retail and research.
 
@@ -192,16 +362,16 @@ Evaluate SPIRALE itself against the prior workflow, where possible. Automation s
 
 The [interactive SPIRALE field guide](https://chahmeldine.github.io/Spirale-framework/) demonstrates the cycle with seven fictional scenarios. It illustrates decisions and feedback routes; it is not empirical validation.
 
-## 7. Ecosystem
+## 8. Ecosystem
 
 - **EnginOps:** the philosophy and manifesto, maintained separately.
-- **SPIRALE:** this framework, with stage resources, future domain tool catalogues and documented experiments.
+- **SPIRALE:** this framework, with stage resources, a [candidate tool catalogue](TOOL_CATALOGUE.md), domain toolchains and documented experiments as these are developed.
 
 No particular product, vendor or agent architecture is required.
 
-## 8. Stage resources
+## 9. Stage resources
 
-Each stage has a reusable template. The interactive field guide also shows a checklist and possible tools for the selected stage.
+Each stage has a reusable template. The [interactive field guide](https://chahmeldine.github.io/Spirale-framework/) shows the process, a checklist and scenario-specific tool examples. The [site catalogue](https://chahmeldine.github.io/Spirale-framework/catalogue.html) and [repository catalogue](TOOL_CATALOGUE.md) explain candidate tools by capability and concrete role.
 
 | Stage | Resource |
 | --- | --- |
