@@ -30,3 +30,7 @@ Choose and justify one or more:
 
 Do not silently rewrite durable requirements or bypass Review. Make an uncertain baseline explicit.
 
+## Example tools from the framework
+
+Incident runbooks, GitHub Issues, Grafana Alerting, n8n, experiment backlogs. These are optional examples, not required integrations.
+
