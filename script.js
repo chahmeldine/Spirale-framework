@@ -8,6 +8,16 @@ const stages = [
   { letter: "E", name: "Evolution", question: "Is another cycle justified?" }
 ];
 
+const resources = [
+  { slug: "specification", checks: ["Name the trigger and the people affected.", "Separate observations from assumptions.", "Write the need without choosing the solution."], tools: "Interviews, support tickets, GitHub Issues, Notion or Jira." },
+  { slug: "prescription", checks: ["Record State A, including unknown measurements.", "Define State B, the Delta and protected invariants.", "Agree on evidence, thresholds and approval authority."], tools: "Measurement plan, business rule register, JSON Schema, OpenAPI or ADRs." },
+  { slug: "iteration", checks: ["Identify the exact candidate and its inputs.", "Use a controlled draft, branch, pilot or test environment.", "Record changes and a safe correction or recovery path."], tools: "Git branches, staging, Figma drafts, pilot groups or production logs." },
+  { slug: "review", checks: ["Compare the candidate with every mandatory criterion.", "Link expected and observed results to evidence.", "Record PASS, FAIL or INCONCLUSIVE with an evaluator."], tools: "Test reports, checklists, audience research, Vitest, Playwright or Lighthouse." },
+  { slug: "application", checks: ["Route the verdict before any release.", "Apply only the exact approved candidate with authorization.", "Verify the effective result and record recovery if needed."], tools: "Deployment checklist, GitHub Actions, publishing workflow or release log." },
+  { slug: "lookout", checks: ["Choose signals tied to the intended outcome and risks.", "Set baseline, observation window and alert thresholds.", "Record deviations and feedback with their sources."], tools: "Sentry, Grafana, analytics, surveys or support tickets." },
+  { slug: "evolution", checks: ["Qualify the signal, impact and uncertainty.", "Decide to act, investigate, defer or keep watching.", "Use the observed state as the next baseline when justified."], tools: "Incident runbook, decision log, experiment backlog or GitHub Issues." }
+];
+
 // Every example below is fictional. Each step: action, record/output, practical value.
 const scenarios = [
   {
@@ -212,6 +222,18 @@ function renderStage() {
   set("stage-action", stageIndex === 4 ? applicationAction : action);
   set("stage-output", stageIndex === 4 ? applicationOutput : output);
   set("stage-value", stageIndex === 4 ? applicationValue : value);
+  const resource = resources[stageIndex];
+  const checklist = $("resource-checklist");
+  checklist.replaceChildren();
+  resource.checks.forEach(check => {
+    const item = document.createElement("li");
+    item.textContent = check;
+    checklist.append(item);
+  });
+  set("resource-tools", resource.tools);
+  const template = $("resource-template");
+  template.href = `https://github.com/chahmeldine/Spirale-framework/blob/main/resources/${resource.slug}.md`;
+  template.setAttribute("aria-label", `Open the ${stage.name} template on GitHub`);
   const showVerdict = stageIndex === 3 || stageIndex === 4;
   $("verdict-controls").hidden = !showVerdict;
   document.querySelectorAll("[data-verdict]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.verdict === verdict)));
