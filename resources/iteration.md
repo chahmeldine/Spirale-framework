@@ -29,5 +29,5 @@ Record a proposed Prescription change explicitly. Do not alter acceptance rules 
 
 ## Example tools from the framework
 
-Git, CI pipelines, WordPress staging, Figma, n8n, ComfyUI, FFmpeg. These are optional examples, not required integrations.
+Git, CI pipelines, WordPress staging, Figma, n8n, ComfyUI, FFmpeg. These are optional examples, not required integrations. See the [expanded catalogue](../TOOL_CATALOGUE.md#i--iteration) for capabilities and concrete roles.
 
