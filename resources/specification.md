@@ -30,3 +30,7 @@ Use this brief to describe the need before choosing a solution. Keep facts and a
 
 Do not insert an unapproved technical solution or numerical target here. Define those in Prescription.
 
+## Example tools from the framework
+
+GitHub Issues, Notion, Jira, Typeform, structured interviews. These are optional examples, not required integrations.
+
