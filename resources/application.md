@@ -24,5 +24,5 @@ A failed deployment is not a successful application. Preserve the original Revie
 
 ## Example tools from the framework
 
-GitLab CI/CD, GitHub Actions, n8n, deployment checklists, Brevo, WordPress publishing workflows. These are optional examples, not required integrations.
+GitLab CI/CD, GitHub Actions, n8n, deployment checklists, Brevo, WordPress publishing workflows. These are optional examples, not required integrations. See the [expanded catalogue](../TOOL_CATALOGUE.md#a--application) for capabilities and concrete roles.
 
