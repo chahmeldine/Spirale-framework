@@ -32,5 +32,5 @@ Do not silently rewrite durable requirements or bypass Review. Make an uncertain
 
 ## Example tools from the framework
 
-Incident runbooks, GitHub Issues, Grafana Alerting, n8n, experiment backlogs. These are optional examples, not required integrations.
+Incident runbooks, GitHub Issues, Grafana Alerting, n8n, experiment backlogs. These are optional examples, not required integrations. See the [expanded catalogue](../TOOL_CATALOGUE.md#e--evolution) for capabilities and concrete roles.
 
