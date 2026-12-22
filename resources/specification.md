@@ -32,5 +32,5 @@ Do not insert an unapproved technical solution or numerical target here. Define 
 
 ## Example tools from the framework
 
-GitHub Issues, Notion, Jira, Typeform, structured interviews. These are optional examples, not required integrations.
+GitHub Issues, Notion, Jira, Typeform, structured interviews. These are optional examples, not required integrations. See the [expanded catalogue](../TOOL_CATALOGUE.md#s--specification) for capabilities and concrete roles.
 
