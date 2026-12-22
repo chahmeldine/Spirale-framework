@@ -25,3 +25,7 @@ Human approval, if required:
 
 Review evaluates the candidate. It does not release it. Keep failed and inconclusive findings visible.
 
+## Example tools from the framework
+
+Vitest, Playwright, k6, Lighthouse, SurveyMonkey, rubric-based evaluation, GA4 DebugView. These are optional examples, not required integrations.
+
